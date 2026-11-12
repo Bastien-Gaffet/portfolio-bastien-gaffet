@@ -54,33 +54,33 @@ const PAGE_CONFIG = {
 // PAGES — command palette index
 // ══════════════════════════════════════════════════════════════════════════
 const PAGES = [
-  { group:'Explore',  name:'Story',       desc:'The narrative introduction',            href:'/' },
-  { group:'Explore',  name:'Work',        desc:'Projects and creations',                href:'/work' },
-  { group:'Explore',  name:'Photography', desc:'Selected photographs',                  href:'/photography' },
-  { group:'Explore',  name:'Universe',    desc:'Passions, interests, dreams',           href:'/universe' },
-  { group:'Explore',  name:'Notes',       desc:'Articles and observations',     href:'/blog' },
-  { group:'Notes',    name:'At CERN, I found a society', desc:'A week at CERN, EUCYS prize', href:'/notes/cern' },
-  { group:'Projects', name:'Robot J4',    desc:'Robotic arm, Minimax AI, EUCYS 2025',  href:'/project/robotj4' },
-  { group:'Projects', name:'Tourny',      desc:'Sport tournament management platform', href:'/project/tourny' },
-  { group:'Projects', name:'Equiliz',     desc:'Shared expenses app, closed beta',       href:'/project/equiliz' },
-  { group:'Projects', name:'PrepaTrack',  desc:'Rank simulator for prépa students (on hold)', href:'/project/prepatrack' },
-  { group:'Projects', name:'Cobblekit',  desc:'Free Minecraft tools for players and admins', href:'/project/cobblekit' },
-  { group:'Projects', name:'Lab',        desc:'Small projects, tools and experiments', href:'/lab' },
-  { group:'Projects', name:'Kairoo',      desc:'Mirror hours app, early prototype',   href:'/project/kairoo' },
-  { group:'Projects', name:'Krino',       desc:'Desktop photo sorting app, Tauri',     href:'/project/krino' },
-  { group:'Projects', name:'cdp-scraper', desc:'CLI backup tool for cahier-de-prepa',  href:'/project/cdp-scraper' },
-  { group:'Me',       name:'About',       desc:'Bio and background',                    href:'/about' },
-  { group:'Me',       name:'CV',          desc:'Interactive resume',                    href:'/cv' },
-  { group:'Me',       name:'Timeline',    desc:'Milestones and projects',               href:'/timeline' },
-  { group:'Me',       name:'TIPE',        desc:'Research on epoxy resin mechanics',     href:'/tipe' },
-  { group:'Me',       name:'Uses',        desc:'Tools, software, hardware',             href:'/uses' },
-  { group:'Me',       name:'Now',         desc:'What I am doing right now',             href:'/now' },
-  { group:'Me',       name:'Press',       desc:'Articles and mentions',                 href:'/press' },
-  { group:'Me',       name:'Contact',     desc:'Get in touch',                          href:'/contact' },
-  { group:'Me',       name:'Links',       desc:'All my links in one place',             href:'/links' },
-  { group:'Create',   name:'Shop',        desc:'Digital products',                      href:'/shop' },
-  { group:'Create',   name:'Cosmos Wallpaper Generator', desc:'Generative tool, from €4 on Ko-fi', href:'/product/cosmos-wallpaper' },
-  { group:'Create',   name:'Changelog',   desc:'Updates to site and products',          href:'/changelog' },
+  { group:'Explore',  name:'Story',       desc:'The narrative introduction',            href:'/', nameFr:"Intro", descFr:"L'introduction en forme de récit" },
+  { group:'Explore',  name:'Work',        desc:'Projects and creations',                href:'/work', nameFr:"Projets", descFr:"Projets et créations" },
+  { group:'Explore',  name:'Photography', desc:'Selected photographs',                  href:'/photography', nameFr:"Photographie", descFr:"Une sélection de photos" },
+  { group:'Explore',  name:'Universe',    desc:'Passions, interests, dreams',           href:'/universe', nameFr:"Univers", descFr:"Passions, centres d’intérêt, rêves" },
+  { group:'Explore',  name:'Notes',       desc:'Articles and observations',     href:'/blog', nameFr:"Notes", descFr:"Articles et observations" },
+  { group:'Notes',    name:'At CERN, I found a society', desc:'A week at CERN, EUCYS prize', href:'/notes/cern', nameFr:"Au CERN, j'ai trouvé une société", descFr:"Une semaine au CERN, le prix EUCYS" },
+  { group:'Projects', name:'Robot J4',    desc:'Robotic arm, Minimax AI, EUCYS 2025',  href:'/project/robotj4', nameFr:"Robot J4", descFr:"Bras robotique, IA Minimax, EUCYS 2025" },
+  { group:'Projects', name:'Tourny',      desc:'Sport tournament management platform', href:'/project/tourny', nameFr:"Tourny", descFr:"Gestion de tournois sportifs (en pause)" },
+  { group:'Projects', name:'Equiliz',     desc:'Shared expenses app, closed beta',       href:'/project/equiliz', nameFr:"Equiliz", descFr:"Application de dépenses partagées, bêta fermée" },
+  { group:'Projects', name:'PrepaTrack',  desc:'Rank simulator for prépa students (on hold)', href:'/project/prepatrack', nameFr:"PrepaTrack", descFr:"Simulateur de classement pour la prépa (en pause)" },
+  { group:'Projects', name:'Cobblekit',  desc:'Free Minecraft tools for players and admins', href:'/project/cobblekit', nameFr:"Cobblekit", descFr:"Outils Minecraft gratuits pour joueurs et admins" },
+  { group:'Projects', name:'Lab',        desc:'Small projects, tools and experiments', href:'/lab', nameFr:"Labo", descFr:"Petits projets, outils et expériences" },
+  { group:'Projects', name:'Kairoo',      desc:'Mirror hours app, early prototype',   href:'/project/kairoo', nameFr:"Kairoo", descFr:"Application des heures miroir, prototype" },
+  { group:'Projects', name:'Krino',       desc:'Desktop photo sorting app, Tauri',     href:'/project/krino', nameFr:"Krino", descFr:"Tri de photos sur ordinateur, Tauri" },
+  { group:'Projects', name:'cdp-scraper', desc:'CLI backup tool for cahier-de-prepa',  href:'/project/cdp-scraper', nameFr:"cdp-scraper", descFr:"Outil de sauvegarde en ligne de commande pour cahier-de-prepa" },
+  { group:'Me',       name:'About',       desc:'Bio and background',                    href:'/about', nameFr:"À propos", descFr:"Présentation et parcours" },
+  { group:'Me',       name:'CV',          desc:'Interactive resume',                    href:'/cv', nameFr:"CV", descFr:"CV interactif" },
+  { group:'Me',       name:'Timeline',    desc:'Milestones and projects',               href:'/timeline', nameFr:"Chronologie", descFr:"Étapes et projets" },
+  { group:'Me',       name:'TIPE',        desc:'Research on epoxy resin mechanics',     href:'/tipe', nameFr:"TIPE", descFr:"Recherche sur une résine époxy" },
+  { group:'Me',       name:'Uses',        desc:'Tools, software, hardware',             href:'/uses', nameFr:"Outils", descFr:"Logiciels, matériel, outils" },
+  { group:'Me',       name:'Now',         desc:'What I am doing right now',             href:'/now', nameFr:"Now", descFr:"Ce que je fais en ce moment" },
+  { group:'Me',       name:'Press',       desc:'Articles and mentions',                 href:'/press', nameFr:"Presse", descFr:"Articles et mentions" },
+  { group:'Me',       name:'Contact',     desc:'Get in touch',                          href:'/contact', nameFr:"Contact", descFr:"Me contacter" },
+  { group:'Me',       name:'Links',       desc:'All my links in one place',             href:'/links', nameFr:"Liens", descFr:"Tous mes liens au même endroit" },
+  { group:'Create',   name:'Shop',        desc:'Digital products',                      href:'/shop', nameFr:"Boutique", descFr:"Produits numériques" },
+  { group:'Create',   name:'Cosmos Wallpaper Generator', desc:'Generative tool, from €4 on Ko-fi', href:'/product/cosmos-wallpaper', nameFr:"Cosmos Wallpaper Generator", descFr:"Outil génératif, à partir de 4 € sur Ko-fi" },
+  { group:'Create',   name:'Changelog',   desc:'Updates to site and products',          href:'/changelog', nameFr:"Changelog", descFr:"Nouveautés du site et des produits" },
 ];
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -123,6 +123,23 @@ window.setLang = function(lang) {
   document.querySelectorAll('.lang-opt').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
   document.querySelectorAll('.lang-indicator').forEach(ind => ind.classList.toggle('fr', fr));
 };
+
+// Lens filter for the glass capsule: a displacement map that pulls the backdrop inward
+// near the rim (strong refraction at the edges, almost none in the middle).
+// Only Chromium applies SVG filters in backdrop-filter, so the class is set there only.
+(function () {
+  const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+  if (!brands.some(b => /Chromium/.test(b.brand))) return;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  svg.innerHTML = '<filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
+    + '<feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAIAAABiouoDAAAArUlEQVR42u3awQqDMBCE4bH44L5voRQsVI0mPSWs2g4Fr/8yBMWL+TCgWbs0DpM01ywhqWbdZwvJUq4HpZ6Wb9F+/FX/XG3jOTncSby9lsNc2hzjxJvGJPW6izLV6wGCB3qC4IFGEDzQCwQP9AbBA80geKAFBA+UQPBAGwgAXQIqIAB0oW4QAMQS4wkCiCUGEG/SAFF8zbMfxI4ie9J0NeiL0VmlN09FIP7usPUBl5tlBhdw3qkAAAAASUVORK5CYII=" preserveAspectRatio="none" result="map"/>'
+    + '<feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>'
+    + '</filter>';
+  document.body.appendChild(svg);
+  document.documentElement.classList.add('glass-lens');
+})();
 
 // The glass EN/FR capsule. Same markup everywhere; only its placement changes.
 function _langToggleHTML() {
@@ -369,6 +386,9 @@ function hl(text, q) {
 window.cmdOpen = function() {
   overlayEl.classList.add('open');
   const inp = document.getElementById('cmd-input');
+  const fr = _isFr();
+  inp.placeholder = fr ? 'Rechercher une page…' : 'Search pages...';
+  inp.setAttribute('aria-label', fr ? 'Rechercher une page' : 'Search pages');
   inp.value = ''; cmdActive = -1; cmdRender('');
   setTimeout(() => inp.focus(), 30);
 };
@@ -378,25 +398,30 @@ window.cmdClose = function() {
   setTimeout(() => overlayEl.classList.remove('open', 'closing'), 160);
 };
 
+const CMD_GROUPS_FR = { Explore: 'Explorer', Notes: 'Notes', Projects: 'Projets', Me: 'Moi', Create: 'Créer' };
+const _isFr = () => document.documentElement.classList.contains('lang-fr');
+
 function cmdRender(query) {
   const q = query.trim();
+  const fr = _isFr();
   const results = document.getElementById('cmd-results');
   results.innerHTML = ''; cmdActive = -1;
+  // Search both languages, show the current one
   const filtered = q ? PAGES.filter(p =>
-    p.name.toLowerCase().includes(q.toLowerCase()) ||
-    p.desc.toLowerCase().includes(q.toLowerCase())
+    [p.name, p.desc, p.nameFr, p.descFr].some(t => t && t.toLowerCase().includes(q.toLowerCase()))
   ) : PAGES;
-  if (!filtered.length) { results.innerHTML = '<p class="cmd-empty">No page found.</p>'; return; }
+  if (!filtered.length) { results.innerHTML = `<p class="cmd-empty">${fr ? 'Aucune page trouvée.' : 'No page found.'}</p>`; return; }
   const groups = {};
   filtered.forEach(p => { if(!groups[p.group]) groups[p.group]=[]; groups[p.group].push(p); });
   Object.entries(groups).forEach(([group, pages]) => {
     const label = document.createElement('p');
-    label.className = 'cmd-group-label'; label.textContent = group;
+    label.className = 'cmd-group-label'; label.textContent = fr ? (CMD_GROUPS_FR[group] || group) : group;
     results.appendChild(label);
     pages.forEach(p => {
       const a = document.createElement('a');
       a.className = 'cmd-item'; a.href = p.href;
-      a.innerHTML = `<div class="cmd-item-text"><p class="cmd-item-name">${hl(p.name,q)}</p><p class="cmd-item-desc">${hl(p.desc,q)}</p></div><span class="cmd-arrow">›</span>`;
+      const name = fr ? p.nameFr || p.name : p.name, desc = fr ? p.descFr || p.desc : p.desc;
+      a.innerHTML = `<div class="cmd-item-text"><p class="cmd-item-name">${hl(name,q)}</p><p class="cmd-item-desc">${hl(desc,q)}</p></div><span class="cmd-arrow">›</span>`;
       results.appendChild(a);
     });
   });

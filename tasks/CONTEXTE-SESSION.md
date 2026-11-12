@@ -24,7 +24,7 @@ avec `CLAUDE.md`.
   « Jeux vidéo » remplacé par « Photographie ». `.gitattributes` ajouté pour que Git ne casse pas les PDF.
 - **Portrait** (`img/portrait.webp`) sur À propos et en tête de la page CV.
 - **Photographie** : 24 photos de Bastien dans `PHOTOS` (titres, lieux, dates en FR/EN), grande taille dans
-  `img/photos/`, miniatures 900 px dans `img/photos/thumb/`, EXIF/GPS retirés. Plus de `noindex`, page dans
+  `img/photos/`, miniatures (petit côté 700 px) dans `img/photos/thumb/`, EXIF/GPS retirés. Plus de `noindex`, page dans
   le sitemap. Carrousel : coucher de soleil Maroc, éclipse, pont des Soupirs, hérisson, rizière, cerisier.
 - **Robot J4** : section « En images » (7 photos dans `img/robotj4/`), section « L'équipe » (Kalvyn, Emma,
   Gabriel, Erwan ; Gabriel et Erwan ne sont pas venus à Paris ni à Riga), capture du site déplacée en bas près
@@ -45,6 +45,22 @@ avec `CLAUDE.md`.
   `deploy/nginx/bastiengaffet.conf`.
 - **Kairoo** : « Prototype précoce, jamais publié : une idée à concrétiser ». **Orbit Pixel** (Labo) : « fait
   d'une traite, il reste plein de petits ajustements », lien vide retiré.
+
+## Ajouté ensuite (21 octobre, commité sur la même branche)
+
+- **Timeline** : « bastiengaffet.fr : site lancé » daté d'octobre 2026, en tête de 2026 (avril 2026 était le
+  début de la construction ; le site n'était ni référencé ni partagé avant). Textes inchangés.
+- **Photographie** : miniatures recalculées sur le petit côté (700 px, jamais agrandies). Nouveaux formats de
+  grille : `half` (le 4x4 et la moissanite côte à côte) et `panorama` (Chicker en bande pleine largeur, il
+  était pixélisé dans une case 4:3). Ordre revu pour une grille sans trou ; sur mobile `grid-auto-flow: dense`.
+  « Un téléphone qui prend une photo » renommé « Capture du phare » / « Capturing the lighthouse ».
+- **Pastille de langue** (`components.css`) : verre dépoli sans bordure façon One UI, léger voile violet. Sur
+  Chromium, un filtre SVG `#glass-lens` (injecté par `components.js`, classe `html.glass-lens`) ajoute une
+  légère réfraction. Bastien a d'abord demandé un fort effet de réfraction, puis préféré le style One UI.
+- **Recherche (palette `/`)** : traduite. `PAGES` a des champs `nameFr` / `descFr`, groupes traduits,
+  placeholder et message vide en français ; la recherche trouve les deux langues.
+- **Labo** : titre « Le Labo » / « The Lab » et étiquettes bilingues (nouveaux textes, pas encore dans
+  l'outil de réécriture : relancer l'extracteur et republier `blocks.json`).
 
 ## Les deux pages interactives de Bastien (artefacts claude.ai, privés)
 

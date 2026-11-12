@@ -145,16 +145,23 @@ body {
 .bento-item[data-span="landscape"] { grid-column: span 8; grid-row: span 6; }
 /* 4 cols × 6 rows = 320px w × 480px h → 3:4 (two portrait = one landscape row) */
 .bento-item[data-span="portrait"]  { grid-column: span 4; grid-row: span 6; }
+/* half: two landscapes side by side (6 cols x 5 rows); panorama: full-width strip */
+.bento-item[data-span="half"]     { grid-column: span 6; grid-row: span 5; }
+.bento-item[data-span="panorama"] { grid-column: span 12; grid-row: span 4; }
 
 @media(max-width: 900px) {
   .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 70px; }
   .bento-item[data-span="landscape"] { grid-column: span 4; grid-row: span 4; }
   .bento-item[data-span="portrait"]  { grid-column: span 2; grid-row: span 4; }
+  .bento-item[data-span="half"]     { grid-column: span 3; grid-row: span 3; }
+  .bento-item[data-span="panorama"] { grid-column: span 6; grid-row: span 3; }
 }
 @media(max-width: 600px) {
-  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 100px; }
+  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 100px; grid-auto-flow: row dense; }
   .bento-item[data-span="landscape"] { grid-column: span 2; grid-row: span 3; }
   .bento-item[data-span="portrait"]  { grid-column: span 1; grid-row: span 4; }
+  .bento-item[data-span="half"]     { grid-column: span 2; grid-row: span 3; }
+  .bento-item[data-span="panorama"] { grid-column: span 2; grid-row: span 2; }
 }
 
 .bento-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s cubic-bezier(.22,.61,.36,1), filter 0.4s; }
@@ -270,25 +277,25 @@ body {
 // ══════════════════════════════════════════════════════════════════════════════
 // PHOTOS DATA
 // src      : full-size image, shown in the lightbox
-// thumb    : smaller copy (900 px) for the carousel and the grid
+// thumb    : smaller copy (short side 700 px, never upscaled) for the carousel and the grid
 // title    : { en, fr }, displayed in caption and lightbox
 // location : { en, fr } or null when the place is not given
 // date     : { en, fr }
-// span     : 'landscape' | 'portrait' | 'square' | 'wide' | 'tall' | 'feature'
+// span     : 'portrait' | 'landscape' | 'half' (two side by side) | 'panorama' (full-width strip)
 //            Controls the grid cell size. Match to your photo's actual ratio.
 // featured : true = appears in carousel (pick your best ones)
 // ══════════════════════════════════════════════════════════════════════════════
 (function () {
 const PHOTOS = [
-  { src: '/img/photos/maroc-4x4.webp', thumb: '/img/photos/thumb/maroc-4x4.webp', title: { en: '4x4 in Morocco', fr: '4x4 au Maroc' }, location: { en: 'Morocco', fr: 'Maroc' }, date: { en: 'Feb 2025', fr: 'févr. 2025' }, span: 'landscape' },
   { src: '/img/photos/maroc-coucher-soleil.webp', thumb: '/img/photos/thumb/maroc-coucher-soleil.webp', title: { en: 'Sunset over the mountains', fr: 'Soleil couchant sur la montagne' }, location: { en: 'Morocco', fr: 'Maroc' }, date: { en: 'Nov 2024', fr: 'nov. 2024' }, span: 'portrait', featured: true },
   { src: '/img/photos/eclipse.webp', thumb: '/img/photos/thumb/eclipse.webp', title: { en: 'Eclipse', fr: 'Éclipse' }, location: null, date: { en: 'Aug 2026', fr: 'août 2026' }, span: 'portrait', featured: true },
   { src: '/img/photos/venise-ballons-verre.webp', thumb: '/img/photos/thumb/venise-ballons-verre.webp', title: { en: 'Glass balloons', fr: 'Ballons de verre' }, location: { en: 'Venice', fr: 'Venise' }, date: { en: 'Jul 2025', fr: 'juil. 2025' }, span: 'portrait' },
   { src: '/img/photos/venise-pont-des-soupirs.webp', thumb: '/img/photos/thumb/venise-pont-des-soupirs.webp', title: { en: 'View from the Bridge of Sighs', fr: 'Vue depuis le pont des Soupirs' }, location: { en: 'Venice', fr: 'Venise' }, date: { en: 'Jul 2025', fr: 'juil. 2025' }, span: 'portrait', featured: true },
   { src: '/img/photos/pins-lueurs-du-soir.webp', thumb: '/img/photos/thumb/pins-lueurs-du-soir.webp', title: { en: 'Evening glow under the pines', fr: 'Lueurs du soir sous les pins' }, location: null, date: { en: 'Jul 2025', fr: 'juil. 2025' }, span: 'portrait' },
   { src: '/img/photos/avion.webp', thumb: '/img/photos/thumb/avion.webp', title: { en: 'Plane', fr: 'Avion' }, location: null, date: { en: 'Jul 2025', fr: 'juil. 2025' }, span: 'portrait' },
+  { src: '/img/photos/maroc-4x4.webp', thumb: '/img/photos/thumb/maroc-4x4.webp', title: { en: '4x4 in Morocco', fr: '4x4 au Maroc' }, location: { en: 'Morocco', fr: 'Maroc' }, date: { en: 'Feb 2025', fr: 'févr. 2025' }, span: 'half' },
+  { src: '/img/photos/moissanite.webp', thumb: '/img/photos/thumb/moissanite.webp', title: { en: 'Raw moissanite', fr: 'Moissanite brute' }, location: null, date: { en: 'Jan 2025', fr: 'janv. 2025' }, span: 'half' },
   { src: '/img/photos/plage-nuit-pose-longue.webp', thumb: '/img/photos/thumb/plage-nuit-pose-longue.webp', title: { en: 'Beach at night, long exposure', fr: 'Plage de nuit, pose longue' }, location: null, date: { en: 'Jul 2025', fr: 'juil. 2025' }, span: 'portrait' },
-  { src: '/img/photos/moissanite.webp', thumb: '/img/photos/thumb/moissanite.webp', title: { en: 'Raw moissanite', fr: 'Moissanite brute' }, location: null, date: { en: 'Jan 2025', fr: 'janv. 2025' }, span: 'landscape' },
   { src: '/img/photos/herisson-lumiere-rouge.webp', thumb: '/img/photos/thumb/herisson-lumiere-rouge.webp', title: { en: 'Hedgehog in red light', fr: 'Hérisson en lumière rouge' }, location: null, date: { en: 'Aug 2025', fr: 'août 2025' }, span: 'portrait', featured: true },
   { src: '/img/photos/plage-couchant.webp', thumb: '/img/photos/thumb/plage-couchant.webp', title: { en: 'Beach at sunset', fr: 'Plage au couchant' }, location: null, date: { en: 'Aug 2025', fr: 'août 2025' }, span: 'portrait' },
   { src: '/img/photos/tour-de-cailloux.webp', thumb: '/img/photos/thumb/tour-de-cailloux.webp', title: { en: 'Stone stack', fr: 'Tour de cailloux' }, location: null, date: { en: 'Aug 2025', fr: 'août 2025' }, span: 'portrait' },
@@ -296,9 +303,9 @@ const PHOTOS = [
   { src: '/img/photos/golem-de-bois.webp', thumb: '/img/photos/thumb/golem-de-bois.webp', title: { en: 'Wooden golem', fr: 'Golem de bois' }, location: { en: 'Terra Botanica', fr: 'Terra Botanica' }, date: { en: 'Oct 2025', fr: 'oct. 2025' }, span: 'portrait' },
   { src: '/img/photos/riziere-grue-origami.webp', thumb: '/img/photos/thumb/riziere-grue-origami.webp', title: { en: 'Rice field and origami crane', fr: 'Rizière et grue en origami' }, location: null, date: { en: 'Oct 2025', fr: 'oct. 2025' }, span: 'portrait', featured: true },
   { src: '/img/photos/orchidees.webp', thumb: '/img/photos/thumb/orchidees.webp', title: { en: 'Orchids', fr: 'Orchidées' }, location: null, date: { en: 'Oct 2025', fr: 'oct. 2025' }, span: 'portrait' },
-  { src: '/img/photos/chicker-panorama.webp', thumb: '/img/photos/thumb/chicker-panorama.webp', title: { en: 'Chicker village', fr: 'Village de Chicker' }, location: { en: 'Morocco', fr: 'Maroc' }, date: { en: 'Feb 2025', fr: 'févr. 2025' }, span: 'landscape' },
   { src: '/img/photos/lever-de-soleil.webp', thumb: '/img/photos/thumb/lever-de-soleil.webp', title: { en: 'Red and orange sunrise', fr: 'Lever de soleil rouge orangé' }, location: null, date: { en: 'Nov 2025', fr: 'nov. 2025' }, span: 'portrait' },
-  { src: '/img/photos/telephone-photo.webp', thumb: '/img/photos/thumb/telephone-photo.webp', title: { en: 'A phone taking a photo', fr: 'Un téléphone qui prend une photo' }, location: null, date: { en: 'Dec 2025', fr: 'déc. 2025' }, span: 'portrait' },
+  { src: '/img/photos/chicker-panorama.webp', thumb: '/img/photos/thumb/chicker-panorama.webp', title: { en: 'Chicker village', fr: 'Village de Chicker' }, location: { en: 'Morocco', fr: 'Maroc' }, date: { en: 'Feb 2025', fr: 'févr. 2025' }, span: 'panorama' },
+  { src: '/img/photos/telephone-photo.webp', thumb: '/img/photos/thumb/telephone-photo.webp', title: { en: 'Capturing the lighthouse', fr: 'Capture du phare' }, location: null, date: { en: 'Dec 2025', fr: 'déc. 2025' }, span: 'portrait' },
   { src: '/img/photos/booknook-japon.webp', thumb: '/img/photos/thumb/booknook-japon.webp', title: { en: 'Japanese book nook', fr: 'Booknook japonais' }, location: null, date: { en: 'Dec 2025', fr: 'déc. 2025' }, span: 'portrait' },
   { src: '/img/photos/renarnaud-neige.webp', thumb: '/img/photos/thumb/renarnaud-neige.webp', title: { en: 'Renarnaud in the snow', fr: 'Renarnaud dans la neige' }, location: null, date: { en: 'Jan 2026', fr: 'janv. 2026' }, span: 'portrait' },
   { src: '/img/photos/renarnaud-tram.webp', thumb: '/img/photos/thumb/renarnaud-tram.webp', title: { en: 'Renarnaud on the tram at night', fr: 'Renarnaud dans le tram, la nuit' }, location: null, date: { en: 'Jan 2026', fr: 'janv. 2026' }, span: 'portrait' },
