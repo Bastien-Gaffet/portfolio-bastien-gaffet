@@ -77,7 +77,7 @@ section { position: relative; z-index: 1; }
 /* ── PROJECT GRID ── */
 #projects { padding: 0 3rem 7rem; position: relative; z-index: 1; }
 .projects-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; }
-@media(max-width:900px){ .projects-grid { grid-template-columns: 1fr; } }
+@media(max-width:900px){ .projects-grid { grid-template-columns: 1fr; } .projects-grid .proj-card.featured { grid-column: auto; } }
 
 .proj-card {
   background: var(--glass-bg); border: 1px solid var(--glass-border);
@@ -329,7 +329,7 @@ section { position: relative; z-index: 1; }
     <a class="proj-card synata" data-cat="engineering" href="/project/synata">
       <div class="card-visual">
         <div class="card-stripe"></div>
-        <span class="card-visual-lbl">Accounts · App family</span>
+        <img class="card-shot" src="/img/shots/synata.webp" alt="Synata wordmark, with the hexagon of the logo between Syn and ata" loading="lazy" width="960" height="480">
         <div class="card-accent"></div>
       </div>
       <div class="card-body">
