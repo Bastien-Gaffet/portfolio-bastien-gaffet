@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PrepaTrack: a rank simulator for prépa students, from class marks to an estimate of the concours rank. A project on hold.">
+<meta name="description" content="PrepaTrack: a rank simulator for prépa students, from class marks to an estimate of the concours rank. Online at prepatrack.bastiengaffet.fr, a Synata app.">
 <meta property="og:site_name" content="Bastien Gaffet">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PrepaTrack / Bastien Gaffet">
-<meta property="og:description" content="PrepaTrack: a rank simulator for prépa students, from class marks to an estimate of the concours rank. A project on hold.">
+<meta property="og:description" content="PrepaTrack: a rank simulator for prépa students, from class marks to an estimate of the concours rank. Online at prepatrack.bastiengaffet.fr, a Synata app.">
 <meta property="og:image" content="https://bastiengaffet.fr/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="en_GB">
@@ -124,6 +124,9 @@ section { position: relative; z-index: 1; }
 .hero-cta { margin-top: 1.6rem; }
 .cta-link { display: inline-block; padding: 0.7rem 1.7rem; border: 1px solid hsl(265 75% 60% / 0.4); border-radius: 40px; background: var(--violet-glow); color: var(--white); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.3s, transform 0.25s; }
 .cta-link:hover { background: hsl(265 75% 60% / 0.3); transform: translateY(-2px); }
+.hero-cta { margin-top: 1.6rem; }
+.cta-link { display: inline-block; padding: 0.7rem 1.7rem; border: 1px solid hsl(265 75% 60% / 0.4); border-radius: 40px; background: var(--violet-glow); color: var(--white); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.3s, transform 0.25s; }
+.cta-link:hover { background: hsl(265 75% 60% / 0.3); transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -139,9 +142,10 @@ section { position: relative; z-index: 1; }
         <em class="reveal d1 t-en">Rank Simulator</em>
         <em class="reveal d1 t-fr">Simulateur de rang</em>
       </h1>
-      <p class="hero-desc reveal d2 t-en">A tool for prépa students: enter your marks and see an estimate of where you could land in the entrance exams. Well advanced, on hold for now.</p>
-      <p class="hero-desc reveal d2 t-fr">Un outil pour élèves de prépa : on entre ses notes et on voit une estimation de la place qu'on pourrait avoir aux concours. Bien avancé, en pause pour l'instant.</p>
-      <div class="hero-tags reveal d3"><span class="tag">Web app</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag t-en">On hold</span><span class="tag t-fr">En pause</span></div>
+      <p class="hero-desc reveal d2 t-en">A tool for prépa students: enter your marks and see an estimate of where you could land in the entrance exams. Free and online, it works without an account.</p>
+      <p class="hero-desc reveal d2 t-fr">Un outil pour élèves de prépa : on entre ses notes et on voit une estimation de la place qu'on pourrait avoir aux concours. Gratuit et en ligne, il marche sans compte.</p>
+      <div class="hero-tags reveal d3"><span class="tag">Web app</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag t-en">Online</span><span class="tag t-fr">En ligne</span></div>
+      <p class="hero-cta reveal d3"><a href="https://prepatrack.bastiengaffet.fr/" target="_blank" rel="noopener" class="cta-link"><span class="t-en">Open PrepaTrack</span><span class="t-fr">Ouvrir PrepaTrack</span></a></p>
     </div>
   </section>
 
@@ -155,14 +159,14 @@ section { position: relative; z-index: 1; }
             <span class="t-en">Know where<br><em>you stand.</em></span>
             <span class="t-fr">Savoir où<br><em>on en est.</em></span>
           </h2>
-          <p class="body-text reveal d1 t-en">In prépa, you rarely know what a mark really means. PrepaTrack started from that frustration. The year simulator turns class marks, class rank and how strict each teacher is into a continuous estimate of the concours rank. A second tool takes real exam marks and the official coefficients to give a precise rank. The project is on hold for now, but it runs.</p>
-          <p class="body-text reveal d1 t-fr">En prépa, on sait rarement ce que vaut vraiment une note. PrepaTrack est parti de cette frustration. Le simulateur d'année transforme les notes de classe, le rang et la sévérité de chaque prof en une estimation continue du rang aux concours. Un second outil prend les vraies notes d'épreuves et les coefficients officiels pour donner un rang précis. Le projet est en pause pour l'instant, mais il fonctionne.</p>
+          <p class="body-text reveal d1 t-en">In prépa, you rarely know what a mark really means. PrepaTrack started from that frustration. The year simulator turns class marks, class rank and how strict each teacher is into a continuous estimate of the concours rank. A second tool takes real exam marks and the official coefficients to give a precise rank. It is part of <a href="https://synata.bastiengaffet.fr/" target="_blank" rel="noopener">Synata</a>, my family of apps: one account to sync your marks across devices.</p>
+          <p class="body-text reveal d1 t-fr">En prépa, on sait rarement ce que vaut vraiment une note. PrepaTrack est parti de cette frustration. Le simulateur d'année transforme les notes de classe, le rang et la sévérité de chaque prof en une estimation continue du rang aux concours. Un second outil prend les vraies notes d'épreuves et les coefficients officiels pour donner un rang précis. Il fait partie de <a href="https://synata.bastiengaffet.fr/" target="_blank" rel="noopener">Synata</a>, ma famille d'applications : un seul compte pour retrouver ses notes sur tous ses appareils.</p>
         </div>
         <div class="stats-col reveal d1">
           <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl t-en">Tools in one app</div><div class="stat-lbl t-fr">Outils dans une application</div></div>
           <div class="stat-item"><div class="stat-num">Web</div><div class="stat-lbl t-en">Platform</div><div class="stat-lbl t-fr">Plateforme</div></div>
           <div class="stat-item"><div class="stat-num">2026</div><div class="stat-lbl t-en">Year</div><div class="stat-lbl t-fr">Année</div></div>
-          <div class="stat-item"><div class="stat-num t-en">On hold</div><div class="stat-num t-fr">En pause</div><div class="stat-lbl t-en">Stage</div><div class="stat-lbl t-fr">Étape</div></div>
+          <div class="stat-item"><div class="stat-num t-en">Online</div><div class="stat-num t-fr">En ligne</div><div class="stat-lbl t-en">Stage</div><div class="stat-lbl t-fr">Étape</div></div>
         </div>
       </div>
     </div>
@@ -204,8 +208,8 @@ section { position: relative; z-index: 1; }
       <div class="stack-list">
         <div class="stack-row reveal">
           <span class="stack-name">React and TypeScript</span>
-          <span class="stack-desc t-en">Single page app, everything computed in the browser.</span>
-          <span class="stack-desc t-fr">Application monopage, tout est calculé dans le navigateur.</span>
+          <span class="stack-desc t-en">Single page app, every estimate is computed in the browser.</span>
+          <span class="stack-desc t-fr">Application monopage, chaque estimation est calculée dans le navigateur.</span>
         </div>
         <div class="stack-row reveal d1">
           <span class="stack-name">Vite, Tailwind, Recharts</span>
@@ -218,9 +222,9 @@ section { position: relative; z-index: 1; }
           <span class="stack-desc t-fr">Tests automatisés sur le moteur d'estimation du rang.</span>
         </div>
         <div class="stack-row reveal d3">
-          <span class="stack-name">Local first</span>
-          <span class="stack-desc t-en">Works offline from the browser storage, with an optional account to sync.</span>
-          <span class="stack-desc t-fr">Fonctionne hors ligne grâce au stockage du navigateur, avec un compte optionnel pour synchroniser.</span>
+          <span class="stack-name">Synata account, Node and MariaDB</span>
+          <span class="stack-desc t-en">Works from the browser storage without an account. With a Synata account (OpenID Connect), marks sync through a small API on my own server.</span>
+          <span class="stack-desc t-fr">Fonctionne avec le stockage du navigateur sans compte. Avec un compte Synata (OpenID Connect), les notes se synchronisent via une petite API sur mon propre serveur.</span>
         </div>
       </div>
     </div>
@@ -236,9 +240,9 @@ section { position: relative; z-index: 1; }
         <div class="concept-body t-fr">Le résultat est une estimation statistique à partir des données saisies. Il aide à voir une tendance, il ne prédit pas un résultat.</div>
       </div>
       <div class="concept reveal d1">
-        <div class="concept-title t-en">On hold</div><div class="concept-title t-fr">En pause</div>
-        <div class="concept-body t-en">The core works. The project is paused for now and I am not announcing a restart date.</div>
-        <div class="concept-body t-fr">Le cœur fonctionne. Le projet est en pause pour l'instant et je n'annonce pas de date de reprise.</div>
+        <div class="concept-title t-en">Your data stays yours</div><div class="concept-title t-fr">Les données restent à soi</div>
+        <div class="concept-body t-en">Without an account, nothing leaves the browser. With one, marks are stored on a server in France and can be deleted at any time.</div>
+        <div class="concept-body t-fr">Sans compte, rien ne quitte le navigateur. Avec un compte, les notes sont stockées sur un serveur en France et peuvent être supprimées à tout moment.</div>
       </div>
     </div>
   </section>

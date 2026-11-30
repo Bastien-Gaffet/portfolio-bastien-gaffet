@@ -65,7 +65,7 @@ const PAGES = [
   { group:'Projects', name:'Tourny',      desc:'Sport tournament management platform', href:'/project/tourny' },
   { group:'Projects', name:'Glacify',     desc:'Ice cream ordering app, playful UX',   href:'/project/glacify' },
   { group:'Projects', name:'Equiliz',     desc:'Shared expenses app, closed beta',       href:'/project/equiliz' },
-  { group:'Projects', name:'PrepaTrack',  desc:'Rank simulator for prépa students (on hold)', href:'/project/prepatrack' },
+  { group:'Projects', name:'PrepaTrack',  desc:'Rank simulator for prépa students', href:'/project/prepatrack' },
   { group:'Projects', name:'Cobblekit',  desc:'Free Minecraft tools for players and admins', href:'/project/cobblekit' },
   { group:'Projects', name:'Lab',        desc:'Small projects, tools and experiments', href:'/lab' },
   { group:'Projects', name:'Kairoo',      desc:'Mirror hours app, early prototype',   href:'/project/kairoo' },
