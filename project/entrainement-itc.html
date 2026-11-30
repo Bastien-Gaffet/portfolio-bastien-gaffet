@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Entraînement ITC: past computer science papers from the French engineering entrance exams, a full course, exercises and revision sheets, with Python and SQL graded live in the browser.">
+<meta property="og:site_name" content="Bastien Gaffet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entraînement ITC / Bastien Gaffet">
+<meta property="og:description" content="Entraînement ITC: past computer science papers from the French engineering entrance exams, a full course, exercises and revision sheets, with Python and SQL graded live in the browser.">
+<meta property="og:image" content="https://itc.bastiengaffet.fr/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_GB">
+<meta name="author" content="Bastien Gaffet">
+<title>Entraînement ITC / Bastien Gaffet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/components.css">
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:        #05060A;
+  --violet:       hsl(265 75% 60%);
+  --violet-glow:  hsl(265 75% 60% / 0.2);
+  --cyan:         oklch(75% 0.14 210);
+  --white:        oklch(96% 0.005 250);
+  --dim:          oklch(60% 0.01 250);
+  --glass-bg:     rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black); color: var(--white);
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  overflow-x: hidden; opacity: 0;
+  animation: fadeIn 0.7s ease forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+#cosmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.15s} .d2{transition-delay:.3s} .d3{transition-delay:.45s} .d4{transition-delay:.6s}
+
+section { position: relative; z-index: 1; }
+.inner { max-width: 980px; margin: 0 auto; padding: 0 3rem; }
+@media(max-width:600px){ .inner { padding: 0 1.5rem; } }
+.section-wrap { padding: 6rem 0; border-top: 1px solid var(--glass-border); }
+.section-label { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--violet); margin-bottom: 2.5rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.2; margin-bottom: 1.4rem; }
+.section-title em { font-style: italic; }
+.body-text { font-size: 0.85rem; line-height: 1.9; color: var(--dim); }
+.body-text + .body-text { margin-top: 1rem; }
+
+/* ══ HERO ══ */
+#hero { min-height: 80vh; padding-top: 14vh; padding-bottom: 4rem; }
+#hero .inner { max-width: 700px; margin: 0; padding-left: 3rem; }
+.hero-eyebrow { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.2rem; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 400; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 1.8rem;
+}
+.hero-title em { font-style: italic; color: hsl(227 80% 72%); }
+.hero-desc { max-width: 520px; font-size: 0.88rem; line-height: 1.85; color: var(--dim); margin-bottom: 2.2rem; }
+
+.hero-awards { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.award-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.38rem 1.1rem; border: 1px solid var(--violet);
+  border-radius: 30px; background: var(--violet-glow);
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet);
+}
+.award-pill::before { content: '★'; font-size: 0.5rem; }
+
+.hero-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tag {
+  padding: 0.35rem 1rem; border: 1px solid var(--glass-border); border-radius: 30px;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+}
+
+.hero-line {
+  position: absolute; bottom: 0; left: 3rem;
+  width: 1px; height: 60px; background: linear-gradient(to bottom, var(--glass-border), transparent);
+}
+
+/* ══ OVERVIEW ══ */
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+@media(max-width:700px){ .overview-grid { grid-template-columns: 1fr; gap: 3rem; } }
+.stats-col { display: flex; flex-direction: column; gap: 2.2rem; }
+.stat-item { border-left: 1px solid var(--glass-border); padding-left: 1.5rem; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; line-height: 1; margin-bottom: 0.3rem; }
+.stat-lbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+
+/* ══ STEPS ══ */
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 2rem; align-items: start; padding: 2.2rem 0; border-bottom: 1px solid var(--glass-border); }
+.step:first-child { border-top: 1px solid var(--glass-border); }
+.step-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; color: var(--violet); opacity: 0.45; line-height: 1; padding-top: 0.15rem; }
+.step-body h3 { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+.step-body p { font-size: 0.83rem; color: var(--dim); line-height: 1.82; }
+
+/* ══ STACK , light rows ══ */
+.stack-list { display: flex; flex-direction: column; }
+.stack-row { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--glass-border); }
+.stack-row:first-child { border-top: 1px solid var(--glass-border); }
+@media(max-width:600px){ .stack-row { grid-template-columns: 1fr; gap: 0.4rem; } }
+.stack-name { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; }
+.stack-desc { font-size: 0.82rem; color: var(--dim); line-height: 1.75; }
+
+/* ══ CONCEPTS ══ */
+.concept { display: grid; grid-template-columns: 190px 1fr; gap: 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--glass-border); }
+.concept:first-child { border-top: 1px solid var(--glass-border); }
+@media(max-width:600px){ .concept { grid-template-columns: 1fr; gap: 0.6rem; } }
+.concept-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); padding-top: 0.1rem; }
+.concept-body { font-size: 0.83rem; color: var(--dim); line-height: 1.88; }
+
+.hero-cta { margin-top: 1.6rem; }
+.cta-link { display: inline-block; padding: 0.7rem 1.7rem; border: 1px solid hsl(265 75% 60% / 0.4); border-radius: 40px; background: var(--violet-glow); color: var(--white); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.3s, transform 0.25s; }
+.cta-link:hover { background: hsl(265 75% 60% / 0.3); transform: translateY(-2px); }
+.body-text a, .concept-body a { color: var(--white); text-decoration-color: hsl(265 75% 60% / 0.6); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<canvas id="cosmos"></canvas>
+<main>
+  <section id="hero" style="position:relative;z-index:1;">
+    <div class="hero-line"></div>
+    <div class="inner">
+      <p class="hero-eyebrow reveal t-en">Project / Web App</p>
+      <p class="hero-eyebrow reveal t-fr">Projet / Application web</p>
+      <h1 class="hero-title">
+        <span class="reveal">Entraînement ITC</span><br>
+        <em class="reveal d1 t-en">Exam training</em>
+        <em class="reveal d1 t-fr">S'entraîner aux concours</em>
+      </h1>
+      <p class="hero-desc reveal d2 t-en">A free training site for the computer science paper (informatique commune) of the French engineering entrance exams. Real past papers, a full course, exercises and revision sheets. You write your Python or SQL and it is graded straight away, in the browser.</p>
+      <p class="hero-desc reveal d2 t-fr">Un site gratuit pour s'entraîner à l'épreuve d'informatique commune des concours d'écoles d'ingénieurs. Les vrais sujets, un cours complet, des exercices et des fiches de révision. On écrit son Python ou son SQL et c'est corrigé tout de suite, dans le navigateur.</p>
+      <div class="hero-tags reveal d3"><span class="tag">Web app</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pyodide</span><span class="tag t-en">Online</span><span class="tag t-fr">En ligne</span></div>
+      <p class="hero-cta reveal d3"><a href="https://itc.bastiengaffet.fr/" target="_blank" rel="noopener" class="cta-link"><span class="t-en">Open Entraînement ITC</span><span class="t-fr">Ouvrir Entraînement ITC</span></a></p>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Overview</p>
+      <p class="section-label reveal t-fr">Aperçu</p>
+      <div class="overview-grid">
+        <div>
+          <h2 class="section-title reveal">
+            <span class="t-en">Practise like<br><em>on exam day.</em></span>
+            <span class="t-fr">S'entraîner comme<br><em>le jour J.</em></span>
+          </h2>
+          <p class="body-text reveal d1 t-en">I built it to revise for my own tests in prépa, then shared it with my classmates. Each official paper (CCINP, Mines-Ponts, Centrale, X-ENS, Banque PT) becomes an interactive activity: every coding question is checked against a reference solution on a set of tests built to catch the classic mistakes. Next to the papers, a course follows the official 2021 syllabus chapter by chapter, with application exercises, original exam-level exercises and one-page revision sheets. It is part of <a href="/project/synata">Synata</a>, my family of apps: with an account, progress syncs across devices and you can work in groups.</p>
+          <p class="body-text reveal d1 t-fr">Je l'ai fait pour réviser mes propres DS en prépa, puis je l'ai partagé avec ma classe. Chaque sujet officiel (CCINP, Mines-Ponts, Centrale, X-ENS, Banque PT) devient une activité interactive : chaque question de code est comparée à une solution de référence sur une série de tests pensés pour piéger les erreurs classiques. À côté des sujets, un cours suit le programme officiel de 2021 chapitre par chapitre, avec des exercices d'application, des exercices originaux de niveau concours et des fiches de révision d'une page. Il fait partie de <a href="/project/synata">Synata</a>, ma famille d'applications : avec un compte, la progression se synchronise entre appareils et on peut travailler en groupe.</p>
+        </div>
+        <div class="stats-col reveal d1">
+          <div class="stat-item"><div class="stat-num">19</div><div class="stat-lbl t-en">Official exam papers</div><div class="stat-lbl t-fr">Sujets officiels</div></div>
+          <div class="stat-item"><div class="stat-num">15</div><div class="stat-lbl t-en">Chapters: course, exercises, sheet</div><div class="stat-lbl t-fr">Chapitres : cours, exercices, fiche</div></div>
+          <div class="stat-item"><div class="stat-num">1,300+</div><div class="stat-lbl t-en">Auto-graded questions</div><div class="stat-lbl t-fr">Questions corrigées automatiquement</div></div>
+          <div class="stat-item"><div class="stat-num t-en">Online</div><div class="stat-num t-fr">En ligne</div><div class="stat-lbl t-en">Since November 2026</div><div class="stat-lbl t-fr">Depuis novembre 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">How it works</p>
+      <p class="section-label reveal t-fr">Fonctionnement</p>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><div class="step-body">
+          <h3 class="t-en">Pick a paper or a chapter</h3><h3 class="t-fr">Choisir un sujet ou un chapitre</h3>
+          <p class="t-en">Past papers sorted by exam and topic, or the course in the order of the official syllabus.</p>
+          <p class="t-fr">Les annales triées par concours et par thème, ou le cours dans l'ordre du programme officiel.</p>
+        </div></div>
+        <div class="step reveal d1"><div class="step-num">02</div><div class="step-body">
+          <h3 class="t-en">Write your answer</h3><h3 class="t-fr">Écrire sa réponse</h3>
+          <p class="t-en">Python functions, SQL queries, complexities, values, multiple choice, or written proofs.</p>
+          <p class="t-fr">Fonctions Python, requêtes SQL, complexités, valeurs, QCM ou preuves rédigées.</p>
+        </div></div>
+        <div class="step reveal d2"><div class="step-num">03</div><div class="step-body">
+          <h3 class="t-en">Get graded right away</h3><h3 class="t-fr">Être corrigé tout de suite</h3>
+          <p class="t-en">Code runs in the browser and is tested on edge cases: empty list, one element, ties, large inputs that a too slow solution cannot pass.</p>
+          <p class="t-fr">Le code tourne dans le navigateur et est testé sur les cas limites : liste vide, un seul élément, ex aequo, grosses entrées qu'une solution trop lente ne passe pas.</p>
+        </div></div>
+        <div class="step reveal d3"><div class="step-num">04</div><div class="step-body">
+          <h3 class="t-en">Revise with the sheets</h3><h3 class="t-fr">Réviser avec les fiches</h3>
+          <p class="t-en">One printable sheet per chapter with what really comes up in the papers: syntax to know by heart, standard code, pitfalls.</p>
+          <p class="t-fr">Une fiche imprimable par chapitre avec ce qui tombe vraiment : syntaxe à connaître par cœur, codes types, pièges.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Stack</p>
+      <p class="section-label reveal t-fr">Stack technique</p>
+      <div class="stack-list">
+        <div class="stack-row reveal">
+          <span class="stack-name">Pyodide in a Web Worker</span>
+          <span class="stack-desc t-en">Python 3.12 and SQLite compiled to WebAssembly: student code runs in the browser, an infinite loop is stopped after 8 seconds.</span>
+          <span class="stack-desc t-fr">Python 3.12 et SQLite compilés en WebAssembly : le code de l'élève tourne dans le navigateur, une boucle infinie est coupée après 8 secondes.</span>
+        </div>
+        <div class="stack-row reveal d1">
+          <span class="stack-name">Plain HTML, CSS, JS</span>
+          <span class="stack-desc t-en">No framework. MathJax for the maths, Markdown for the statements.</span>
+          <span class="stack-desc t-fr">Sans framework. MathJax pour les maths, Markdown pour les énoncés.</span>
+        </div>
+        <div class="stack-row reveal d2">
+          <span class="stack-name">Python content pipeline</span>
+          <span class="stack-desc t-en">Each paper is a Markdown file. A validator checks that every reference solution passes its tests and that an empty answer fails, then builds the site and one indexable page per paper.</span>
+          <span class="stack-desc t-fr">Chaque sujet est un fichier Markdown. Un validateur vérifie que chaque solution de référence passe ses tests et qu'une réponse vide échoue, puis construit le site et une page indexable par sujet.</span>
+        </div>
+        <div class="stack-row reveal d3">
+          <span class="stack-name">Synata account, Node and MariaDB</span>
+          <span class="stack-desc t-en">Works without an account. With a Synata account (OpenID Connect), progress and groups go through a small Hono API on my own server.</span>
+          <span class="stack-desc t-fr">Fonctionne sans compte. Avec un compte Synata (OpenID Connect), la progression et les groupes passent par une petite API Hono sur mon propre serveur.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Key concepts</p>
+      <p class="section-label reveal t-fr">Concepts clés</p>
+      <div class="concept reveal">
+        <div class="concept-title t-en">Tests that catch real mistakes</div><div class="concept-title t-fr">Des tests qui piègent les vraies erreurs</div>
+        <div class="concept-body t-en">The tests follow the examiners' reports: off-by-one ranges, shared rows in a matrix, a missing DISTINCT, WHERE instead of HAVING.</div>
+        <div class="concept-body t-fr">Les tests suivent les rapports de jury : range décalé d'un cran, lignes partagées dans une matrice, DISTINCT oublié, WHERE au lieu de HAVING.</div>
+      </div>
+      <div class="concept reveal d1">
+        <div class="concept-title t-en">Free, no ads</div><div class="concept-title t-fr">Gratuit, sans publicité</div>
+        <div class="concept-body t-en">Open to every student. If it helps you, you can <a href="https://ko-fi.com/bastiengft" target="_blank" rel="noopener">support it on Ko-fi</a>.</div>
+        <div class="concept-body t-fr">Ouvert à tous les élèves. S'il vous aide, vous pouvez <a href="https://ko-fi.com/bastiengft" target="_blank" rel="noopener">le soutenir sur Ko-fi</a>.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+const rObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => rObs.observe(el));
+
+window.addEventListener('load', () => {
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 150 + i * 180);
+  });
+});
+</script>
+<script src="/components.js"></script>
+</body>
+</html>

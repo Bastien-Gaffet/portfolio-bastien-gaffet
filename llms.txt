@@ -26,6 +26,13 @@ one of the designers of the Robot J4 robotic arm. Robot J4 was presented at EUCY
   https://bastiengaffet.fr/project/kairoo
 - **cdp-scraper**: command line tool to back up your own course documents from cahier-de-prepa.fr.
   https://bastiengaffet.fr/project/cdp-scraper
+- **Synata**: the family of apps Bastien makes, with a home-made central account (OpenID Connect provider,
+  email and Google sign-in, two-factor authentication, passkeys). Entraînement ITC and PrepaTrack sign in with it.
+  Online at https://synata.bastiengaffet.fr/ ; project page https://bastiengaffet.fr/project/synata
+- **Entraînement ITC**: training site for the computer science paper (informatique commune) of the French
+  engineering entrance exams: 19 official past papers, a 15-chapter course with exercises and revision sheets,
+  Python and SQL graded in the browser (Pyodide). A Synata app. Online at https://itc.bastiengaffet.fr/ ;
+  project page https://bastiengaffet.fr/project/entrainement-itc
 - **PrepaTrack**: rank simulator for French prépa (CPGE) students, a Synata app. Online at
   https://prepatrack.bastiengaffet.fr/ ; project page https://bastiengaffet.fr/project/prepatrack
 - **On hold**: Tourny (https://bastiengaffet.fr/project/tourny), Glacify

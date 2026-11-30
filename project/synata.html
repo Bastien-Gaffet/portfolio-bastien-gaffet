@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Synata: the family of apps I make, with a home-made central account (OpenID Connect, Google sign-in, two-factor authentication, passkeys). Entraînement ITC and PrepaTrack are Synata apps.">
+<meta property="og:site_name" content="Bastien Gaffet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Synata / Bastien Gaffet">
+<meta property="og:description" content="Synata: the family of apps I make, with a home-made central account (OpenID Connect, Google sign-in, two-factor authentication, passkeys). Entraînement ITC and PrepaTrack are Synata apps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_GB">
+<meta name="author" content="Bastien Gaffet">
+<title>Synata / Bastien Gaffet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/components.css">
+<style>
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:        #05060A;
+  --violet:       hsl(265 75% 60%);
+  --violet-glow:  hsl(265 75% 60% / 0.2);
+  --cyan:         oklch(75% 0.14 210);
+  --white:        oklch(96% 0.005 250);
+  --dim:          oklch(60% 0.01 250);
+  --glass-bg:     rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.09);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black); color: var(--white);
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  overflow-x: hidden; opacity: 0;
+  animation: fadeIn 0.7s ease forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+#cosmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.15s} .d2{transition-delay:.3s} .d3{transition-delay:.45s} .d4{transition-delay:.6s}
+
+section { position: relative; z-index: 1; }
+.inner { max-width: 980px; margin: 0 auto; padding: 0 3rem; }
+@media(max-width:600px){ .inner { padding: 0 1.5rem; } }
+.section-wrap { padding: 6rem 0; border-top: 1px solid var(--glass-border); }
+.section-label { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--violet); margin-bottom: 2.5rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.2; margin-bottom: 1.4rem; }
+.section-title em { font-style: italic; }
+.body-text { font-size: 0.85rem; line-height: 1.9; color: var(--dim); }
+.body-text + .body-text { margin-top: 1rem; }
+
+/* ══ HERO ══ */
+#hero { min-height: 80vh; padding-top: 14vh; padding-bottom: 4rem; }
+#hero .inner { max-width: 700px; margin: 0; padding-left: 3rem; }
+.hero-eyebrow { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.2rem; }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 400; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 1.8rem;
+}
+.hero-title em { font-style: italic; color: hsl(227 80% 72%); }
+.hero-desc { max-width: 520px; font-size: 0.88rem; line-height: 1.85; color: var(--dim); margin-bottom: 2.2rem; }
+
+.hero-awards { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.award-pill {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.38rem 1.1rem; border: 1px solid var(--violet);
+  border-radius: 30px; background: var(--violet-glow);
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet);
+}
+.award-pill::before { content: '★'; font-size: 0.5rem; }
+
+.hero-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tag {
+  padding: 0.35rem 1rem; border: 1px solid var(--glass-border); border-radius: 30px;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
+}
+
+.hero-line {
+  position: absolute; bottom: 0; left: 3rem;
+  width: 1px; height: 60px; background: linear-gradient(to bottom, var(--glass-border), transparent);
+}
+
+/* ══ OVERVIEW ══ */
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+@media(max-width:700px){ .overview-grid { grid-template-columns: 1fr; gap: 3rem; } }
+.stats-col { display: flex; flex-direction: column; gap: 2.2rem; }
+.stat-item { border-left: 1px solid var(--glass-border); padding-left: 1.5rem; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 400; line-height: 1; margin-bottom: 0.3rem; }
+.stat-lbl { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+
+/* ══ STEPS ══ */
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 2rem; align-items: start; padding: 2.2rem 0; border-bottom: 1px solid var(--glass-border); }
+.step:first-child { border-top: 1px solid var(--glass-border); }
+.step-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.6rem; color: var(--violet); opacity: 0.45; line-height: 1; padding-top: 0.15rem; }
+.step-body h3 { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+.step-body p { font-size: 0.83rem; color: var(--dim); line-height: 1.82; }
+
+/* ══ STACK , light rows ══ */
+.stack-list { display: flex; flex-direction: column; }
+.stack-row { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--glass-border); }
+.stack-row:first-child { border-top: 1px solid var(--glass-border); }
+@media(max-width:600px){ .stack-row { grid-template-columns: 1fr; gap: 0.4rem; } }
+.stack-name { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; }
+.stack-desc { font-size: 0.82rem; color: var(--dim); line-height: 1.75; }
+
+/* ══ CONCEPTS ══ */
+.concept { display: grid; grid-template-columns: 190px 1fr; gap: 3rem; align-items: start; padding: 2rem 0; border-bottom: 1px solid var(--glass-border); }
+.concept:first-child { border-top: 1px solid var(--glass-border); }
+@media(max-width:600px){ .concept { grid-template-columns: 1fr; gap: 0.6rem; } }
+.concept-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); padding-top: 0.1rem; }
+.concept-body { font-size: 0.83rem; color: var(--dim); line-height: 1.88; }
+
+.hero-title em { font-style: italic; color: #8E87E0; }
+.hero-cta { margin-top: 1.6rem; }
+.cta-link { display: inline-block; padding: 0.7rem 1.7rem; border: 1px solid hsl(265 75% 60% / 0.4); border-radius: 40px; background: var(--violet-glow); color: var(--white); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.3s, transform 0.25s; }
+.cta-link:hover { background: hsl(265 75% 60% / 0.3); transform: translateY(-2px); }
+.body-text a, .concept-body a { color: var(--white); text-decoration-color: hsl(265 75% 60% / 0.6); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<canvas id="cosmos"></canvas>
+<main>
+  <section id="hero" style="position:relative;z-index:1;">
+    <div class="hero-line"></div>
+    <div class="inner">
+      <p class="hero-eyebrow reveal t-en">Project / App family</p>
+      <p class="hero-eyebrow reveal t-fr">Projet / Famille d'applications</p>
+      <h1 class="hero-title">
+        <span class="reveal">Synata</span><br>
+        <em class="reveal d1 t-en">One account, my apps</em>
+        <em class="reveal d1 t-fr">Un compte, mes applications</em>
+      </h1>
+      <p class="hero-desc reveal d2 t-en">Synata is the name that brings my apps together. Each one keeps its own name and colours, and signs "A Synata app". Behind them, a single account I built myself, which any of them can use to sign you in.</p>
+      <p class="hero-desc reveal d2 t-fr">Synata, c'est le nom qui réunit mes applications. Chacune garde son nom et ses couleurs, et porte la signature « Une application Synata ». Derrière, un seul compte que j'ai construit moi-même, avec lequel chacune peut vous connecter.</p>
+      <div class="hero-tags reveal d3"><span class="tag">OpenID Connect</span><span class="tag">Hono</span><span class="tag">MariaDB</span><span class="tag t-en">Online</span><span class="tag t-fr">En ligne</span></div>
+      <p class="hero-cta reveal d3"><a href="https://synata.bastiengaffet.fr/" target="_blank" rel="noopener" class="cta-link"><span class="t-en">Visit Synata</span><span class="t-fr">Découvrir Synata</span></a></p>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Overview</p>
+      <p class="section-label reveal t-fr">Aperçu</p>
+      <div class="overview-grid">
+        <div>
+          <h2 class="section-title reveal">
+            <span class="t-en">Separate apps,<br><em>one family.</em></span>
+            <span class="t-fr">Des apps à part,<br><em>une même famille.</em></span>
+          </h2>
+          <p class="body-text reveal d1 t-en">The name comes from "syn", together in Greek, and "ata" for tartaruga, the tortoise in Italian. Hence the hexagon of the logo, like a scale of a shell. The account went online on 11 November 2026: sign up by email or with Google, optional two-factor authentication, passkeys, a list of the devices where you are signed in, and account deletion with 30 days to change your mind. <a href="/project/entrainement-itc">Entraînement ITC</a> was the first app to use it, on 24 November, then <a href="/project/prepatrack">PrepaTrack</a> on 30 November. Others, including Equiliz, are meant to follow.</p>
+          <p class="body-text reveal d1 t-fr">Le nom vient de « syn », ensemble en grec, et de « ata » pour tartaruga, la tortue en italien. D'où l'hexagone du logo, comme une écaille de carapace. Le compte est en ligne depuis le 11 novembre 2026 : inscription par e-mail ou avec Google, double authentification facultative, clés d'accès, liste des appareils connectés, et suppression du compte avec 30 jours pour changer d'avis. <a href="/project/entrainement-itc">Entraînement ITC</a> a été la première application à l'utiliser, le 24 novembre, puis <a href="/project/prepatrack">PrepaTrack</a> le 30 novembre. D'autres doivent suivre, dont Equiliz.</p>
+        </div>
+        <div class="stats-col reveal d1">
+          <div class="stat-item"><div class="stat-num">2</div><div class="stat-lbl t-en">Apps signed in with Synata</div><div class="stat-lbl t-fr">Applications connectées à Synata</div></div>
+          <div class="stat-item"><div class="stat-num">68</div><div class="stat-lbl t-en">Automated tests of the account</div><div class="stat-lbl t-fr">Tests automatiques du compte</div></div>
+          <div class="stat-item"><div class="stat-num">FR · EN</div><div class="stat-lbl t-en">Languages</div><div class="stat-lbl t-fr">Langues</div></div>
+          <div class="stat-item"><div class="stat-num t-en">Online</div><div class="stat-num t-fr">En ligne</div><div class="stat-lbl t-en">Since November 2026</div><div class="stat-lbl t-fr">Depuis novembre 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">How it works</p>
+      <p class="section-label reveal t-fr">Fonctionnement</p>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><div class="step-body">
+          <h3 class="t-en">"Sign in with Synata"</h3><h3 class="t-fr">« Se connecter avec Synata »</h3>
+          <p class="t-en">In an app, the button opens the Synata sign-in page. If you are already signed in, one click is enough.</p>
+          <p class="t-fr">Dans une application, le bouton ouvre la page de connexion Synata. Si on y est déjà connecté, un clic suffit.</p>
+        </div></div>
+        <div class="step reveal d1"><div class="step-num">02</div><div class="step-body">
+          <h3 class="t-en">The app gets a code, not a password</h3><h3 class="t-fr">L'application reçoit un code, pas un mot de passe</h3>
+          <p class="t-en">The app's server exchanges a single-use code (OpenID Connect with PKCE), checks the signed identity token and opens its own session.</p>
+          <p class="t-fr">Le serveur de l'application échange un code à usage unique (OpenID Connect avec PKCE), vérifie le jeton d'identité signé et ouvre sa propre session.</p>
+        </div></div>
+        <div class="step reveal d2"><div class="step-num">03</div><div class="step-body">
+          <h3 class="t-en">Each app keeps its own data</h3><h3 class="t-fr">Chaque application garde ses données</h3>
+          <p class="t-en">The app only keeps your Synata identifier and display name. Your marks or your progress stay in its own database.</p>
+          <p class="t-fr">L'application ne garde que l'identifiant Synata et le nom affiché. Les notes ou la progression restent dans sa propre base.</p>
+        </div></div>
+        <div class="step reveal d3"><div class="step-num">04</div><div class="step-body">
+          <h3 class="t-en">You stay in control</h3><h3 class="t-fr">On garde la main</h3>
+          <p class="t-en">Deleting your data in one app does not touch the account, and the account can be deleted from its own page.</p>
+          <p class="t-fr">Supprimer ses données dans une application ne touche pas au compte, et le compte se supprime depuis sa propre page.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Stack</p>
+      <p class="section-label reveal t-fr">Stack technique</p>
+      <div class="stack-list">
+        <div class="stack-row reveal">
+          <span class="stack-name">Hono, Drizzle, MariaDB</span>
+          <span class="stack-desc t-en">The account server and the showcase site, on my own server, with a dedicated database.</span>
+          <span class="stack-desc t-fr">Le serveur de comptes et le site vitrine, sur mon propre serveur, avec une base dédiée.</span>
+        </div>
+        <div class="stack-row reveal d1">
+          <span class="stack-name">OpenID Connect</span>
+          <span class="stack-desc t-en">Authorization code flow with PKCE, tokens signed with EdDSA (jose), public keys published for the apps.</span>
+          <span class="stack-desc t-fr">Flux « authorization code » avec PKCE, jetons signés en EdDSA (jose), clés publiques publiées pour les applications.</span>
+        </div>
+        <div class="stack-row reveal d2">
+          <span class="stack-name">Argon2id, TOTP, WebAuthn</span>
+          <span class="stack-desc t-en">Passwords hashed with Argon2id, two-factor codes with backup codes, passkeys checked with SimpleWebAuthn.</span>
+          <span class="stack-desc t-fr">Mots de passe hachés avec Argon2id, codes de double authentification avec codes de secours, clés d'accès vérifiées avec SimpleWebAuthn.</span>
+        </div>
+        <div class="stack-row reveal d3">
+          <span class="stack-name">Signed emails</span>
+          <span class="stack-desc t-en">Confirmation links and security alerts (new device, password changed) sent from the Synata domain, signed with DKIM.</span>
+          <span class="stack-desc t-fr">Liens de confirmation et alertes de sécurité (nouvel appareil, mot de passe changé) envoyés depuis le domaine Synata, signés DKIM.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="inner">
+      <p class="section-label reveal t-en">Key concepts</p>
+      <p class="section-label reveal t-fr">Concepts clés</p>
+      <div class="concept reveal">
+        <div class="concept-title t-en">Home-made, but by the standards</div><div class="concept-title t-fr">Fait maison, mais selon les standards</div>
+        <div class="concept-body t-en">I wrote the account server myself instead of using a third-party service, but I did not invent any protocol or cryptography: it follows OpenID Connect and relies on proven libraries.</div>
+        <div class="concept-body t-fr">J'ai écrit le serveur de comptes moi-même plutôt que d'utiliser un service tiers, mais sans inventer de protocole ni de cryptographie : il suit OpenID Connect et s'appuie sur des bibliothèques éprouvées.</div>
+      </div>
+      <div class="concept reveal d1">
+        <div class="concept-title t-en">A shared account, not shared data</div><div class="concept-title t-fr">Un compte commun, pas des données communes</div>
+        <div class="concept-body t-en">Synata only knows who you are. What you do in each app stays in that app.</div>
+        <div class="concept-body t-fr">Synata sait seulement qui vous êtes. Ce que vous faites dans chaque application reste dans cette application.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+const rObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); rObs.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => rObs.observe(el));
+
+window.addEventListener('load', () => {
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 150 + i * 180);
+  });
+});
+</script>
+<script src="/components.js"></script>
+</body>
+</html>
