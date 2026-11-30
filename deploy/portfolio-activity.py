@@ -14,6 +14,8 @@ import os
 import re
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -26,13 +28,23 @@ ALLOWED_REPOS = {
 MAX_ITEMS = 8
 
 
-def fetch(url):
+def fetch(url, tries=3):
+    """GET a GitHub API URL, retrying transient errors (5xx, timeouts) with backoff."""
     req = urllib.request.Request(url, headers={
         "User-Agent": "bastiengaffet.fr-activity/1.0",
         "Accept": "application/vnd.github+json",
     })
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.load(r)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(5 * (attempt + 1))
 
 
 def clean(msg):
@@ -42,23 +54,35 @@ def clean(msg):
 
 
 def main():
+    # The events API tells which allowed repositories were pushed to recently. Since
+    # late 2025 GitHub no longer includes the commit list in PushEvent payloads (only
+    # head/before), so the messages come from each repository's commits endpoint:
+    # at most 1 + len(ALLOWED_REPOS) unauthenticated calls per run (limit: 60/hour).
     events = fetch(f"https://api.github.com/users/{USER}/events/public?per_page=100")
-    items = []
+    repos = []
     for ev in events:
         if ev.get("type") != "PushEvent":
             continue
         repo = ev["repo"]["name"].split("/", 1)[-1]
-        if repo not in ALLOWED_REPOS:
+        if repo in ALLOWED_REPOS and repo not in repos:
+            repos.append(repo)
+    items = []
+    for repo in repos:
+        try:
+            commits = fetch(f"https://api.github.com/repos/{USER}/{repo}/commits?per_page={MAX_ITEMS}")
+        except Exception as e:  # one unreachable repository must not empty the feed
+            print(f"skip {repo}: {e}", file=sys.stderr)
             continue
-        when = ev.get("created_at")
-        for c in reversed(ev["payload"].get("commits", [])):
-            msg = clean(c.get("message"))
+        for c in commits:
+            if len(c.get("parents", [])) > 1:
+                continue
+            msg = clean(c["commit"].get("message"))
             if not msg or msg.lower().startswith("merge"):
                 continue
             items.append({
                 "repo": repo,
                 "message": msg,
-                "date": when,
+                "date": c["commit"]["committer"]["date"],
                 "url": f"https://github.com/{USER}/{repo}/commit/{c['sha']}",
             })
     items.sort(key=lambda i: i["date"], reverse=True)
